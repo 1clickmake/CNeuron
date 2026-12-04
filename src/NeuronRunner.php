@@ -116,6 +116,7 @@ class NeuronRunner
         try {
             $provider = self::buildProvider($agentRow);
             $agent = Agent::make()
+                ->setThreadId('cn_' . bin2hex(random_bytes(8)))
                 ->setAiProvider($provider)
                 ->setInstructions($instructions);
 

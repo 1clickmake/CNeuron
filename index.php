@@ -150,7 +150,7 @@
           <select id="ag-select" onchange="fillAgentForm(this.value)"></select>
           <input id="ag-name" placeholder="Agent Name">
           <div style="display:flex;gap:8px">
-            <select id="ag-provider">
+            <select id="ag-provider" onchange="onProviderChange()">
               <option value="openai">OpenAI</option>
               <option value="anthropic">Anthropic (Claude)</option>
               <option value="gemini">Google Gemini</option>
@@ -376,6 +376,18 @@ async function loadAgents() {
   sel.innerHTML = AGENTS.map(a => `<option value="${a.id}">#${a.id} ${esc(a.name)} (${esc(a.provider)} / ${esc(a.model)})</option>`).join('');
   if (prev && AGENTS.some(a => String(a.id) === prev)) sel.value = prev;
   if (sel.value) fillAgentForm(sel.value);
+}
+
+function onProviderChange() {
+  const p = document.getElementById('ag-provider').value;
+  const m = document.getElementById('ag-model');
+  const defaults = {
+    openai: 'gpt-4o-mini',
+    anthropic: 'claude-3-7-sonnet-latest',
+    gemini: 'gemini-2.5-flash',
+    ollama: 'llama3.2'
+  };
+  if (defaults[p]) m.value = defaults[p];
 }
 
 function fillAgentForm(id) {

@@ -119,6 +119,7 @@
         <option value="en">🇺🇸 English</option>
         <option value="ko">🇰🇷 한국어</option>
       </select>
+      <a href="https://forum.cmake.work/page/cneuron" target="_blank" class="btn btn-sm" style="text-decoration:none">📖 Docs</a>
       <a href="https://github.com/1clickmake/CHost" target="_blank" class="btn btn-sm" style="text-decoration:none">⚡ Powered by CHost</a>
       <button class="btn btn-sm" onclick="refreshAll()">🔄</button>
       <button class="btn btn-sm" onclick="doLogout()">Logout</button>
@@ -205,7 +206,10 @@
   <section id="tab-rag" class="tab-pane hidden">
     <div class="grid-2">
       <div class="card">
-        <h3 style="margin-top:0" data-t="rag_up_title">📄 Upload Knowledge Document</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="margin:0" data-t="rag_up_title">📄 Upload Knowledge Document</h3>
+          <button type="button" class="btn btn-sm" onclick="fillSampleRag()" data-t="btn_sample">✨ Load Sample</button>
+        </div>
         <div style="display:flex;flex-direction:column;gap:10px">
           <input id="rag-title" placeholder="Document Title (e.g. Refund Policy 2026)">
           <input id="rag-chunk" type="number" value="600" placeholder="Chunk Size (chars)">
@@ -232,7 +236,10 @@
   <section id="tab-tools" class="tab-pane hidden">
     <div class="grid-2">
       <div class="card">
-        <h3 style="margin-top:0" data-t="tool_title">🔗 Register External REST API / Webhook Tool</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="margin:0" data-t="tool_title">🔗 Register External REST API / Webhook Tool</h3>
+          <button type="button" class="btn btn-sm" onclick="fillSampleTool()" data-t="btn_sample">✨ Load Sample</button>
+        </div>
         <div style="display:flex;flex-direction:column;gap:10px">
           <input id="tl-name" placeholder="Tool Name (e.g. refund_order)">
           <input id="tl-desc" placeholder="Description for AI (e.g. Refund a customer order by order_id)">
@@ -278,7 +285,8 @@ const I18N = {
     tool_title: '🔗 Register External REST API / Webhook Tool',
     tool_req_app: 'Require Human Approval before executing this Webhook',
     widget_title: '🧩 1-Line Embeddable Chat Widget',
-    widget_desc: 'Embed this snippet into any PHP, WordPress, Next.js, or static site to connect your CNeuron agent.'
+    widget_desc: 'Embed this snippet into any PHP, WordPress, Next.js, or static site to connect your CNeuron agent.',
+    btn_sample: '✨ Load Sample'
   },
   ko: {
     login_sub: '셀프호스팅 Neuron AI 통합 관제 대시보드',
@@ -296,7 +304,8 @@ const I18N = {
     tool_title: '🔗 외부 REST API / Webhook 툴 등록',
     tool_req_app: '이 웹훅 실행 전 관리자 승인(Human-in-the-loop) 필수',
     widget_title: '🧩 1줄 삽입 AI 채팅 위젯',
-    widget_desc: '어떤 쇼핑몰·워드프레스·Next.js 사이트든 아래 스크립트 1줄만 넣으면 CNeuron 에이전트가 붙습니다.'
+    widget_desc: '어떤 쇼핑몰·워드프레스·Next.js 사이트든 아래 스크립트 1줄만 넣으면 CNeuron 에이전트가 붙습니다.',
+    btn_sample: '✨ 샘플 예제 채우기'
   }
 };
 
@@ -567,6 +576,24 @@ async function saveTool() {
 }
 
 async function delTool(id) { await api('tool_delete', { method: 'POST', body: JSON.stringify({ id }) }); refreshAll(); }
+
+function fillSampleRag() {
+  document.getElementById('rag-title').value = 'Sample Store Refund & Shipping Policy';
+  document.getElementById('rag-chunk').value = '500';
+  document.getElementById('rag-content').value =
+    '1. Refund Policy: Customers can request a full refund within 7 days of delivery if the product is unopened.\n\n' +
+    '2. Return Shipping Fee: Standard round-trip return shipping is $6 unless the item arrived damaged or defective.\n\n' +
+    '3. Express Support: Orders over $100 qualify for priority replacement within 24 hours.';
+}
+
+function fillSampleTool() {
+  document.getElementById('tl-name').value = 'refund_order';
+  document.getElementById('tl-desc').value = 'Process a customer order refund by order_id and amount (requires human approval).';
+  document.getElementById('tl-method').value = 'POST';
+  document.getElementById('tl-url').value = 'https://httpbin.org/post';
+  document.getElementById('tl-headers').value = '{"X-Demo-Source":"CNeuron"}';
+  document.getElementById('tl-req-app').checked = true;
+}
 
 init();
 </script>

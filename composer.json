@@ -1,0 +1,15 @@
+{
+  "name": "1clickmake/cneuron",
+  "description": "Lightweight self-hosted admin dashboard, trace/cost monitor, RAG debugger, and human-in-the-loop approval console for Neuron AI (PHP).",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.2",
+    "neuron-core/neuron-ai": "^4.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "CNeuron\\": "src/"
+    }
+  }
+}
